@@ -5,9 +5,9 @@ Bu proje, C programlama dersi dönem projesi kapsamında geliştirilmiştir. Uyg
 ## 👥 Proje Ekibi
 - **Şube / Grup No:** `[Şube No]` - Grup `[Grup No]`
 - **Grup Üyeleri:**
-  1. `[1. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (Proje Raporu, Test ve Dokümantasyon)
-  2. `[2. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (Algoritma, Akış Diyagramı ve GitHub Yönetimi)
-  3. `[3. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (C Kodlama, Struct & Pointer Mimarisi)
+  1. **Turan Mamedovi** - `24181616404` (Proje Raporu, Test ve Dokümantasyon)
+  2. **Hamdi Karabulut** - `24181616080` (Algoritma, Akış Diyagramı ve GitHub Yönetimi)
+  3. **Ahmet Hazar Göktürk** - `24181616775` (C Kodlama, Struct & Pointer Mimarisi)
 
 ## 📌 Problem Tanımı
 Başkent Üniversitesi tanıtım günlerine gelen aday öğrencilerin ad, soyad ve bilgi almak istedikleri 5 mühendislik bölümünün kısaltmaları (`BIL`, `END`, `MAK`, `EEM`, `BME`) `tanitim.txt` dosyasında tutulmaktadır. Bir aday öğrenci birden fazla bölüm hakkında bilgi alabilmektedir. Program, tüm kayıtları tarayarak ziyarete gelen adaylara **en fazla tanıtımı yapılan bölümü** ve **kaç kişiye tanıtıldığını** `bilgi.txt` dosyasına yazar.
@@ -30,7 +30,7 @@ Proje değerlendirme kriterlerine uygun olarak aşağıdaki C yapıları kullan�
 
 ## 🚀 Kurulum ve Çalıştırma
 
-Projeyi bilgisayarınızda derleyip çalıştırmak için `gcc` derleyicisini kullanabilirsiniz (C dosyanızın adına göre `main.c` kısmını güncelleyin):
+Projeyi bilgisayarınızda derleyip çalıştırmak için `gcc` derleyicisini kullanabilirsiniz:
 
 ```bash
 gcc main.c -o tanitim_analiz
