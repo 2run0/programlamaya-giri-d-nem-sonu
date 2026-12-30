@@ -5,9 +5,9 @@ Bu proje, C programlama dersi dönem projesi kapsamında geliştirilmiştir. Uyg
 ## 👥 Proje Ekibi
 - **Şube / Grup No:** `[Şube No]` - Grup `[Grup No]`
 - **Grup Üyeleri:**
-  1. **Turan Mamedovi** - `24181616404` (Proje Raporu, Test ve Dokümantasyon)
+  1. **Ahmet Hazar Göktürk** - `24181616775`(Proje Raporu, Test ve Dokümantasyon)
   2. **Hamdi Karabulut** - `24181616080` (Algoritma, Akış Diyagramı ve GitHub Yönetimi)
-  3. **Ahmet Hazar Göktürk** - `24181616775` (C Kodlama, Struct & Pointer Mimarisi)
+  3. **Turan Mamedovi** - `24181616404`  (C Kodlama, Struct & Pointer Mimarisi)
 
 ## 📌 Problem Tanımı
 Başkent Üniversitesi tanıtım günlerine gelen aday öğrencilerin ad, soyad ve bilgi almak istedikleri 5 mühendislik bölümünün kısaltmaları (`BIL`, `END`, `MAK`, `EEM`, `BME`) `tanitim.txt` dosyasında tutulmaktadır. Bir aday öğrenci birden fazla bölüm hakkında bilgi alabilmektedir. Program, tüm kayıtları tarayarak ziyarete gelen adaylara **en fazla tanıtımı yapılan bölümü** ve **kaç kişiye tanıtıldığını** `bilgi.txt` dosyasına yazar.
