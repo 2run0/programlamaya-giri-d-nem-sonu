@@ -1,121 +1,58 @@
-/*
- * Proje Konusu: Bolum Tanitim Gunleri Analizi (Soru 19.44)
- * Aciklama: tanitim.txt dosyasindaki aday ogrenci kayitlarini okuyarak
- *           en fazla tanitimi yapilan muhendislik bolumunu bulur ve
- *           sonucu bilgi.txt dosyasina kaydeder.
- */
+# Üniversite Tanıtım Günleri Bölüm Analizi (Soru 19.44)
 
-#include <stdio.h>
-#include <string.h>
+Bu proje, C programlama dersi dönem projesi kapsamında geliştirilmiştir. Uygulama, üniversite tanıtım günlerine gelen aday öğrencilerin kayıtlarının tutulduğu `tanitim.txt` dosyasını okuyarak en fazla bilgi alınan mühendislik bölümünü tespit eder ve sonucu `bilgi.txt` dosyasına kaydeder.
 
-#define BOLUM_SAYISI 5
-#define SATIR_BOYUTU 256
+## 👥 Proje Ekibi
+- **Şube / Grup No:** `[Şube No]` - Grup `[Grup No]`
+- **Grup Üyeleri:**
+  1. `[1. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (Proje Raporu, Test ve Dokümantasyon)
+  2. `[2. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (Algoritma, Akış Diyagramı ve GitHub Yönetimi)
+  3. `[3. Öğrenci Adı Soyadı]` - `[Öğrenci No]` (C Kodlama, Struct & Pointer Mimarisi)
 
-/* Bolum bilgilerini bir arada tutmak icin Struct yapisi (Struct Kriteri) */
-struct Bolum {
-    char kod[10];   /* Bolum kisaltmasi (BIL, END, MAK, EEM, BME) */
-    int kisiSayisi; /* Bolum hakkinda bilgi alan aday ogrenci sayisi */
-};
+## 📌 Problem Tanımı
+Başkent Üniversitesi tanıtım günlerine gelen aday öğrencilerin ad, soyad ve bilgi almak istedikleri 5 mühendislik bölümünün kısaltmaları (`BIL`, `END`, `MAK`, `EEM`, `BME`) `tanitim.txt` dosyasında tutulmaktadır. Bir aday öğrenci birden fazla bölüm hakkında bilgi alabilmektedir. Program, tüm kayıtları tarayarak ziyarete gelen adaylara **en fazla tanıtımı yapılan bölümü** ve **kaç kişiye tanıtıldığını** `bilgi.txt` dosyasına yazar.
 
-/* Fonksiyon Prototipleri (Pointer Kriteri icin pointer parametreler kullanildi) */
-void bolumSayacArtir(struct Bolum *bolumDizisi, int boyut, const char *okunanKod);
-struct Bolum* enFazlaTanitilanBul(struct Bolum *bolumDizisi, int boyut);
+## 🛠️ Teknik Özellikler
+Proje değerlendirme kriterlerine uygun olarak aşağıdaki C yapıları kullanılmıştır:
+- **Struct & Dizi (`struct Bolum`):** Bölüm kısaltmaları ve öğrenci sayaçları paralel diziler yerine 5 elemanlı bir `struct` dizisi içinde tutulmuştur.
+- **Pointer Kullanımı:** Alt fonksiyonlarda dizi elemanlarına pointer aritmetiği `(bolumDizisi + i)->kisiSayisi` ile erişilmiş ve en çok tanıtılan bölümün bellek adresi (`struct Bolum*`) döndürülmüştür.
+- **Güvenli Dosya Okuma (`fgets` & `strtok`):** Dosya satır satır okunarak her satırdaki ilk iki kelime (Ad ve Soyad) atlanmış, yalnızca 3. kelimeden itibaren yer alan bölüm kısaltmaları sayılmıştır.
+- **Hata Kontrolü:** Giriş ve çıkış dosyalarının açılma durumları `NULL` kontrolü ile doğrulanmıştır.
 
-int main(void) {
-    /* 5 muhendislik bolumunun baslangic degerleriyle Struct dizisi olarak tanimlanmasi */
-    struct Bolum bolumler[BOLUM_SAYISI] = {
-        {"BIL", 0},
-        {"END", 0},
-        {"MAK", 0},
-        {"EEM", 0},
-        {"BME", 0}
-    };
+## 📂 Dosya Yapısı
+```text
+├── main.c                     # C kaynak kodu
+├── tanitim.txt                # Örnek aday öğrenci giriş verileri
+├── bilgi.txt                  # Program çalıştığında oluşan sonuç dosyası
+├── akis_diyagrami_19_44.png   # Algoritma akış şeması
+└── README.md                  # Proje açıklama dosyası
+```
 
-    /* Giris dosyasini okuma ("r") modunda acma */
-    FILE *girisDosyasi = fopen("tanitim.txt", "r");
-    if (girisDosyasi == NULL) {
-        printf("HATA: tanitim.txt dosyasi bulunamadi veya acilamadi!\n");
-        return 1;
-    }
+## 🚀 Kurulum ve Çalıştırma
 
-    char satir[SATIR_BOYUTU];
+Projeyi bilgisayarınızda derleyip çalıştırmak için `gcc` derleyicisini kullanabilirsiniz (C dosyanızın adına göre `main.c` kısmını güncelleyin):
 
-    /* Dosyayi satir satir sonuna kadar oku */
-    while (fgets(satir, sizeof(satir), girisDosyasi) != NULL) {
-        /* Satirdaki kelimeleri bosluk ve satir sonu karakterlerine gore parcala */
-        char *kelime = strtok(satir, " \t\r\n");
-        int kelimeSirasi = 0;
+```bash
+gcc main.c -o tanitim_analiz
+./tanitim_analiz
+```
+*(Windows CMD veya PowerShell kullanıyorsanız çalıştırmak için `tanitim_analiz.exe` yazabilirsiniz.)*
 
-        while (kelime != NULL) {
-            kelimeSirasi++;
-            /*
-             * Her satirdaki 1. kelime Ad, 2. kelime Soyad oldugu icin
-             * sadece 3. ve sonraki kelimeleri (bolum kodlarini) kontrol et.
-             */
-            if (kelimeSirasi > 2) {
-                bolumSayacArtir(bolumler, BOLUM_SAYISI, kelime);
-            }
-            /* Satirdaki bir sonraki kelimeye gec */
-            kelime = strtok(NULL, " \t\r\n");
-        }
-    }
+## 📄 Örnek Giriş ve Çıkış
 
-    /* Okuma islemi bittiginde giris dosyasini kapat */
-    fclose(girisDosyasi);
+**Örnek `tanitim.txt` İçeriği:**
+```text
+Selma Celem END MAK BIL EEM
+Turker Veli EEM BIL
+Cenk Bayat BME
+Ahmet Cingoz EEM BME
+Zeynep Kaya BME END
+Ali Demir EEM MAK BME
+Merve Yilmaz BME
+```
 
-    /* Pointer donduren fonksiyon ile en cok bilgi alinan bolumun adresini bul */
-    struct Bolum *enCokTanitilan = enFazlaTanitilanBul(bolumler, BOLUM_SAYISI);
-
-    /* Cikis dosyasini yazma ("w") modunda olustur */
-    FILE *cikisDosyasi = fopen("bilgi.txt", "w");
-    if (cikisDosyasi == NULL) {
-        printf("HATA: bilgi.txt dosyasi olusturulamadi!\n");
-        return 1;
-    }
-
-    /* Sonuclari soruda istenen formatta bilgi.txt dosyasina yazdir */
-    fprintf(cikisDosyasi, "En fazla bilgi alinan bolum: %s\n", enCokTanitilan->kod);
-    fprintf(cikisDosyasi, "%d kisiye tanitilmistir\n", enCokTanitilan->kisiSayisi);
-
-    /* Cikis dosyasini kapat */
-    fclose(cikisDosyasi);
-
-    /* Rapor ekran ciktisi icin konsola bilgilendirme yazdir */
-    printf("Islem basariyla tamamlandi. Sonuclar bilgi.txt dosyasina kaydedildi.\n");
-    printf("--------------------------------------------------\n");
-    printf("En fazla bilgi alinan bolum: %s\n", enCokTanitilan->kod);
-    printf("%d kisiye tanitilmistir\n", enCokTanitilan->kisiSayisi);
-
-    return 0;
-}
-
-/*
- * Fonksiyon: bolumSayacArtir
- * Amac: Okunan bolum kodunu struct dizisi icinde pointer aritmetigi ile arar,
- *       eslesme buldugunda ilgili bolumun sayacini 1 artirir.
- */
-void bolumSayacArtir(struct Bolum *bolumDizisi, int boyut, const char *okunanKod) {
-    for (int i = 0; i < boyut; i++) {
-        /* Pointer aritmetigi (bolumDizisi + i) ve ok (->) operatoru kullanimi */
-        if (strcmp((bolumDizisi + i)->kod, okunanKod) == 0) {
-            (bolumDizisi + i)->kisiSayisi++;
-            break;
-        }
-    }
-}
-
-/*
- * Fonksiyon: enFazlaTanitilanBul
- * Amac: Struct dizisini pointer ile tarayarak kisiSayisi en yuksek olan
- *       bolumun bellek adresini (pointer) dondurur.
- */
-struct Bolum* enFazlaTanitilanBul(struct Bolum *bolumDizisi, int boyut) {
-    struct Bolum *enFazlaPtr = bolumDizisi; /* Ilk elemani en fazla kabul et */
-
-    for (int i = 1; i < boyut; i++) {
-        if ((bolumDizisi + i)->kisiSayisi > enFazlaPtr->kisiSayisi) {
-            enFazlaPtr = (bolumDizisi + i); /* Yeni en buyuk elemanin adresini tut */
-        }
-    }
-    return enFazlaPtr;
-}
+**Oluşan `bilgi.txt` ve Konsol Çıktısı:**
+```text
+En fazla bilgi alinan bolum: BME
+5 kisiye tanitilmistir
+```
